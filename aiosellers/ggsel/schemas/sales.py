@@ -73,7 +73,7 @@ class PurchaseContent(ApiModel):
     buyer_info: PurchaseBuyerInfo | None = None
     owner: int | None = None
     day_lock: int | None = None
-    lock_state: int | None = None
+    lock_state: int | str | None = None
     profit: float | None = None
     external_order_id: str | None = None
 

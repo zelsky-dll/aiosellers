@@ -35,7 +35,9 @@ class SaleAPI:
             buyer_email=buyer.email if buyer is not None else None,
             profit=content.profit,
             options=[option.model_dump() for option in content.options],
-            feedback=content.feedback.model_dump() if content.feedback is not None else None,
+            feedback=(
+                content.feedback.model_dump() if content.feedback is not None else None
+            ),
             unique_code_state=content.unique_code_state,
         )
 
@@ -77,7 +79,9 @@ class SaleAPI:
         return purchase
 
     async def get_by_unique_code(self, unique_code: str) -> Purchase:
-        response = await self._client._require_raw().sales.purchase_by_unique_code(unique_code)
+        response = await self._client._require_raw().sales.purchase_by_unique_code(
+            unique_code
+        )
         purchase = self._purchase_by_code(response)
         purchase._client = self._client
         return purchase
