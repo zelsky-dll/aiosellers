@@ -21,7 +21,13 @@ def _parse_datetime(value: Any) -> Any:
             parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
         except ValueError:
             parsed = None
-            for fmt in ("%Y-%m-%d %H:%M:%S", "%d.%m.%Y %H:%M:%S", "%Y-%m-%dT%H:%M:%S"):
+            for fmt in (
+                "%Y-%m-%d %H:%M:%S",
+                "%d.%m.%Y %H:%M:%S",
+                "%d.%m.%Y",
+                "%d/%m/%Y",
+                "%Y-%m-%dT%H:%M:%S",
+            ):
                 try:
                     parsed = datetime.strptime(text, fmt)
                     break
